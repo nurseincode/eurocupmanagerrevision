@@ -1,15 +1,40 @@
 import json
 
-def load_matches():
+def load_matches(path):
+    """
+    Load matches from a JSON file
+
+    parameters:
+        path: PAth to the JSON file
+    
+    return: 
+        List of matches or an empty list if an error occurs
+    """
     try:
-        with open('matches.json') as file:
+        with open(path) as file:
             matches = json.load(file)
 
         return matches
+    
     except FileNotFoundError: 
-        print('Error: The file "matches.json" does not exist!')
+        print(f'Error: The file "{path}" does not exist!')
         return []
 
-    # except Exception as e:
-    #     print(f'An unexpected error occured: {e}')
-    #     return[]
+    except json.decoder.JSONDecodeError:
+        print(f'Error: This file "{path}" does not exist!')
+        return []
+
+    except Exception as e:
+        print(f'An unexpected error occured: {e}')
+        return[]
+
+def save_matches(path, matches_list):
+    try:
+        with open(path, 'w') as file: 
+            json.dump(matches_list)
+
+        print(f'Matches successfully saved to {path}')
+    except:
+        
+
+
