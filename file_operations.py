@@ -31,10 +31,16 @@ def load_matches(path):
 def save_matches(path, matches_list):
     try:
         with open(path, 'w') as file: 
-            json.dump(matches_list)
+            json.dump(matches_list, file, indent=4)
 
         print(f'Matches successfully saved to {path}')
-    except:
-        
+    except PermissionError:
+        print(f'Error: Permission denied to write to {path}')
+
+    except Exception as e:
+        print(f'An unexpected error occured: {e}')
+      
+    
+
 
 
