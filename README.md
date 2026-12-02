@@ -1,4 +1,4 @@
- Euro Cup Manager Terminal App
+# Euro Cup Manager Terminal App
 
 - An app that manages and analyzes Euro cup match data. 
 

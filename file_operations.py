@@ -5,7 +5,7 @@ def load_matches(path):
     Load matches from a JSON file
 
     parameters:
-        path: PAth to the JSON file
+        path: Path to the JSON file
     
     return: 
         List of matches or an empty list if an error occurs
