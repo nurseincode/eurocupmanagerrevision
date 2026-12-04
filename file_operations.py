@@ -21,7 +21,7 @@ def load_matches(path):
         return []
 
     except json.decoder.JSONDecodeError:
-        print(f'Error: This file "{path}" does not exist!')
+        print(f'Error: This file "{path}" contains invalid or empty JSON')
         return []
 
     except Exception as e:
